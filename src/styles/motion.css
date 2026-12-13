@@ -1,0 +1,38 @@
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.reveal--in {
+  opacity: 1;
+  transform: none;
+}
+
+.boot-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #0a0a0b;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.9s ease;
+}
+.boot-intro--exit { opacity: 0; pointer-events: none; }
+.boot-intro__inner { text-align: center; }
+.boot-intro__label {
+  letter-spacing: 0.2em;
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-top: 1rem;
+}
+.boot-intro__line {
+  width: 48px;
+  height: 1px;
+  background: var(--border);
+  margin: 0.75rem auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .boot-intro, .btn { transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
