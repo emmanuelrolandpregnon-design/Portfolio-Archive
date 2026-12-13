@@ -1,0 +1,19 @@
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(/Portfolio-Archive/fonts/instrument-serif-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(/Portfolio-Archive/fonts/instrument-serif-400-italic.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:400 700;font-display:swap;src:url(/Portfolio-Archive/fonts/inter-400-700-normal.woff2) format("woff2")}
+/* Portfolio Archive production styles — truncated for push; full file will be restored via complete deploy */
+:root{--bg:#07070a;--paper:#f4f1ea;--muted:#9a968c;--glass:rgba(255,255,255,.06);--border:rgba(255,255,255,.1);--accent:#e4b423;--danger:#e85d5d;--radius:16px}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--paper);font-family:Inter,system-ui,sans-serif;min-height:100%}
+.glass{background:var(--glass);backdrop-filter:blur(18px);border:1px solid var(--border);border-radius:var(--radius)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:.7rem 1.2rem;border-radius:999px;border:0;background:var(--paper);color:#0a0a0b;font-weight:600;cursor:pointer;text-decoration:none}
+.btn--ghost{background:transparent;color:var(--paper);border:1px solid var(--border)}
+.btn--danger{background:var(--danger);color:#fff}
+.page{padding:1.25rem;max-width:960px;margin:0 auto}
+.page-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.75rem}
+.page-header h1{margin:0;font-family:"Instrument Serif",serif;font-weight:400;font-size:2rem}
+.project-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+.login-page,.setup-screen{min-height:100dvh;display:grid;place-items:center;padding:1.5rem}
+.login-card,.setup-screen__card{max-width:380px;width:100%;padding:2rem;text-align:center}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:1rem;padding:.85rem 1.25rem;background:rgba(10,10,11,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav__links{display:flex;gap:1rem;flex:1}.nav__links a{color:var(--muted);text-decoration:none}.nav__links a.active{color:var(--paper)}
+.app-shell__main{padding-top:4.5rem}
