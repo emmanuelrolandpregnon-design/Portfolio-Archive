@@ -24,6 +24,7 @@ export function ProjectForm() {
     status: 'draft',
     link: '',
     coverUrl: '',
+    attachments: [],
   });
   const [errors, setErrors] = useState({});
   const [busy, setBusy] = useState(false);
@@ -38,6 +39,7 @@ export function ProjectForm() {
         status: existing.status || 'draft',
         link: existing.link || '',
         coverUrl: existing.coverUrl || '',
+        attachments: existing.attachments || [],
       });
     }
   }, [existing]);
@@ -60,6 +62,33 @@ export function ProjectForm() {
       setBusy(false);
       setProgress(0);
     }
+  };
+
+
+  const onAttachments = async (files) => {
+    if (!files.length) return;
+    setBusy(true);
+    try {
+      const uploaded = [];
+      for (const file of files) {
+        if (file.size > 20 * 1024 * 1024) {
+          throw new Error(`${file.name} exceeds the 20 MB limit`);
+        }
+        const path = `attachments/${Date.now()}_${Math.random().toString(36).slice(2)}_${file.name}`;
+        const url = await uploadFile(file, path, () => {});
+        uploaded.push({ name: file.name, path, url, size: file.size, type: file.type || 'application/octet-stream' });
+      }
+      setForm((f) => ({ ...f, attachments: [...(f.attachments || []), ...uploaded] }));
+      toast.success(`${uploaded.length} file(s) uploaded`);
+    } catch (e) {
+      toast.error(e.message || 'Attachment upload failed');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const removeAttachment = (path) => {
+    setForm((f) => ({ ...f, attachments: (f.attachments || []).filter((file) => file.path !== path) }));
   };
 
   const onSubmit = async (e) => {
@@ -128,6 +157,22 @@ export function ProjectForm() {
           <Dropzone onFiles={onCover} accept="image/*" label="Upload cover image" />
           {progress > 0 && progress < 1 && (
             <div className="progress"><div style={{ width: `${progress * 100}%` }} /></div>
+          )}
+        </div>
+
+
+        <div>
+          <p>Portfolio files</p>
+          <Dropzone onFiles={onAttachments} accept="*/*" multiple label="Add PDFs, images, documents or other files (up to 20 MB each)" />
+          {(form.attachments || []).length > 0 && (
+            <ul className="attachment-list">
+              {form.attachments.map((file) => (
+                <li key={file.path}>
+                  <a href={file.url} target="_blank" rel="noreferrer">{file.name}</a>
+                  <button type="button" onClick={() => removeAttachment(file.path)} aria-label={`Remove ${file.name}`}>Remove</button>
+                </li>
+              ))}
+            </ul>
           )}
         </div>
 
