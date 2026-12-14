@@ -1,9 +1,6 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Only the authorised owner can read or write.
-    // Replace with your Firebase Auth UID after first sign-in if needed,
-    // or keep email-based checks via custom claims / request.auth.token.email.
     function isOwner() {
       return request.auth != null
         && request.auth.token.email == 'emmanuelrolandpregnon@gmail.com';
@@ -11,6 +8,14 @@ service cloud.firestore {
 
     match /projects/{projectId} {
       allow read, write: if isOwner();
+    }
+
+    match /files/{fileId} {
+      allow read, write: if isOwner();
+
+      match /chunks/{chunkId} {
+        allow read, write: if isOwner();
+      }
     }
 
     match /{document=**} {
