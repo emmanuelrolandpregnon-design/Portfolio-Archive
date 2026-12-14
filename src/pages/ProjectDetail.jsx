@@ -63,6 +63,21 @@ export function ProjectDetail() {
         <p className="project-detail__desc">{project.description}</p>
       )}
 
+
+      {(project.attachments || []).length > 0 && (
+        <section className="project-attachments">
+          <h2>Portfolio files</h2>
+          <ul className="attachment-list">
+            {project.attachments.map((file) => (
+              <li key={file.path || file.url}>
+                <a href={file.url} target="_blank" rel="noreferrer">{file.name || 'Open file'}</a>
+                {file.size ? <span className="muted"> · {(file.size / (1024 * 1024)).toFixed(2)} MB</span> : null}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <dl className="meta">
         {project.category && (
           <>
