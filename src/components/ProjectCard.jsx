@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
 import { StatusPill } from './StatusPill';
+import { CoverImage } from './CoverImage';
 
 export function ProjectCard({ project }) {
   return (
     <Link to={`/project/${project.id}`} className="project-card glass">
-      {project.coverUrl ? (
-        <img src={project.coverUrl} alt="" className="project-card__cover" loading="lazy" />
+      {(project.coverFile?.id || project.coverUrl) ? (
+        <CoverImage file={project.coverFile} src={project.coverUrl} alt="" className="project-card__cover" loading="lazy" />
       ) : (
         <div className="project-card__cover project-card__cover--empty" />
       )}
